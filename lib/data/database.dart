@@ -210,9 +210,9 @@ class AppDatabase extends _$AppDatabase {
     final existing = await (select(collections)..limit(1)).get();
     if (existing.isNotEmpty) return;
 
-    final rawJson = await 
+    final rawJson = await;
 
-    final list = (jsonDecode(rawJson) as List<dynamic>).cast>();
+    final rawList = ... et final list = List>.from(rawList);
     final catalogueRef = RegExp(r'\s*\(Catalogue p\. \d+/\d+\)');
 
     await transaction(() async {
