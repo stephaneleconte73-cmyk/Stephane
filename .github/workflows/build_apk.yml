@@ -36,6 +36,19 @@ jobs:
       - name: Générer database.g.dart avec Drift
         run: dart run build_runner build --delete-conflicting-outputs
 
+      - name: Passer compileSdk et targetSdk à 35
+        run: |
+          if [ -f "android/app/build.gradle.kts" ]; then
+            sed -i 's/compileSdk = .*/compileSdk = 35/' android/app/build.gradle.kts
+            sed -i 's/targetSdk = .*/targetSdk = 35/' android/app/build.gradle.kts
+          fi
+          if [ -f "android/app/build.gradle" ]; then
+            sed -i 's/compileSdkVersion .*/compileSdkVersion 35/' android/app/build.gradle
+            sed -i 's/compileSdk = .*/compileSdk = 35/' android/app/build.gradle
+            sed -i 's/targetSdkVersion .*/targetSdkVersion 35/' android/app/build.gradle
+            sed -i 's/targetSdk = .*/targetSdk = 35/' android/app/build.gradle
+          fi
+
       - name: Compiler l'APK (release)
         run: flutter build apk --release
 
