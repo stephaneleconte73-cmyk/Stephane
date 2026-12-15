@@ -214,6 +214,7 @@ class AppDatabase extends _$AppDatabase {
     
 final list = (jsonDecode(rawJson) as List<dynamic>).cast>();
 
+
     final catalogueRef = RegExp(r'\s*\(Catalogue p\. \d+/\d+\)');
 
     await transaction(() async {
