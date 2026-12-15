@@ -100,6 +100,7 @@ class BackupService {
     final outFile = File(p.join(tempDir.path, 'colecto_backup_$stamp.zip'));
     await outFile.writeAsBytes(zipBytes ?? const <int>[], flush: true);
 
+
     return outFile;
   }
 
@@ -193,9 +194,10 @@ class BackupService {
       if (s.isEmpty) return null;
       final base = p.basename(s);
       return photoMap[base] ?? s;
-    }
-final rawCols = (decoded['collections'] as List<dynamic>? ?? const []).cast>();
+    final rawCols = (decoded['collections'] as List<dynamic>? ?? const []).cast>();
 final rawItems = (decoded['items'] as List<dynamic>? ?? const []).cast>();
+final rawCopies = (decoded['copies'] as List<dynamic>? ?? const []).cast>();
+
 final rawCopies = (decoded['copies'] as List<dynamic>? ?? const []).cast>();
 
     final rawCopies = (decoded['copies'] as List<dynamic>? ?? const []).cast>();
@@ -285,12 +287,12 @@ final rawCopies = (decoded['copies'] as List<dynamic>? ?? const []).cast>();
       }
     });
 
-    return RestoreResult(
+        return RestoreResult(
       collections: insertedCols,
-      firstCollectionId: firstColId ?? fallbackColId,
-
+      items: insertedItems,
       copies: insertedCopies,
-      firstCollectionId: firstColId ?? fallbackColId,
+      firstCollectionId: firstColId,
     );
+
   }
 }
