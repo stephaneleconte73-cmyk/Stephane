@@ -98,7 +98,8 @@ class BackupService {
     final tempDir = await getTemporaryDirectory();
     final stamp = DateTime.now().millisecondsSinceEpoch;
     final outFile = File(p.join(tempDir.path, 'colecto_backup_$stamp.zip'));
-    await outFile.writeAsBytes(zipBytes, flush: true);
+    await outFile.writeAsBytes(zipBytes ?? const <int>[], flush: true);
+
     return outFile;
   }
 
@@ -193,9 +194,10 @@ class BackupService {
       final base = p.basename(s);
       return photoMap[base] ?? s;
     }
+final rawCols = (decoded['collections'] as List<dynamic>? ?? const []).cast>();
+final rawItems = (decoded['items'] as List<dynamic>? ?? const []).cast>();
+final rawCopies = (decoded['copies'] as List<dynamic>? ?? const []).cast>();
 
-    final rawCols = (decoded['collections'] as List<dynamic>? ?? const []).cast>();
-    final rawItems = (decoded['items'] as List<dynamic>? ?? const []).cast>();
     final rawCopies = (decoded['copies'] as List<dynamic>? ?? const []).cast>();
 
     int insertedCols = 0;
@@ -284,7 +286,8 @@ class BackupService {
 
     return RestoreResult(
       collections: insertedCols,
-      items: insertedItems,
+      firstCollectionId: firstColId ?? fallbackColId,
+
       copies: insertedCopies,
       firstCollectionId: firstColId ?? fallbackColId,
     );
