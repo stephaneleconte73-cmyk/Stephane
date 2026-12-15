@@ -1,0 +1,40 @@
+name: Build APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.5'
+          channel: 'stable'
+
+      - name: Créer la structure Android si absente
+        run: |
+          if [ ! -d "android" ]; then
+            flutter create . --platforms=android --org com.colecto.deuxeuros --project-name colecto_2euros
+          fi
+
+      - name: Installer les dépendances
+        run: flutter pub get
+
+      - name: Générer database.g.dart avec Drift
+        run: dart run build_runner build --delete-conflicting-outputs
+
+      - name: Compiler l'APK (release)
+        run: flutter build apk --release
+
+      - name: Mettre l'APK en téléchargement
+        uses: actions/upload-artifact@v4
+        with:
+          name: colecto-2euros-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
