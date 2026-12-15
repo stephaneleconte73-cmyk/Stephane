@@ -1,0 +1,44 @@
+[
+  {
+    "id": "fr-2024-jo",
+    "categorie": "Commémorative",
+    "pays": "France",
+    "annee": 2024,
+    "theme": "Jeux Olympiques et Paralympiques de Paris 2024",
+    "atelier": "Monnaie de Paris",
+    "estBasse": 3.0,
+    "estHaute": 6.0,
+    "assetPath": "",
+    "locked": false,
+    "qty": 0,
+    "etat": "UNC"
+  },
+  {
+    "id": "de-2024-paulskirche",
+    "categorie": "Commémorative",
+    "pays": "Allemagne",
+    "annee": 2024,
+    "theme": "Paulskirche de Francfort",
+    "atelier": "A, D, F, G, J",
+    "estBasse": 2.5,
+    "estHaute": 5.0,
+    "assetPath": "",
+    "locked": false,
+    "qty": 0,
+    "etat": "UNC"
+  },
+  {
+    "id": "it-2024-gdf",
+    "categorie": "Commémorative",
+    "pays": "Italie",
+    "annee": 2024,
+    "theme": "250e anniversaire de la Guardia di Finanza",
+    "atelier": "Rome",
+    "estBasse": 2.5,
+    "estHaute": 4.5,
+    "assetPath": "",
+    "locked": false,
+    "qty": 0,
+    "etat": "UNC"
+  }
+]
