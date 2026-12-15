@@ -211,7 +211,8 @@ final rawCopies = (decoded['copies'] as List<dynamic>? ?? const []).cast>();
       }
 
       final colIdMap = <int, int>{};
-      for (final c in rawCols) {
+      final list = (jsonDecode(rawJson) as List<dynamic>).cast>();
+
         final oldId = (c['id'] as num?)?.toInt();
         final created = DateTime.tryParse(c['createdAt']?.toString() ?? '') ?? DateTime.now();
         final newId = await db.into(db.collections).insert(
