@@ -211,7 +211,8 @@ class AppDatabase extends _$AppDatabase {
     if (existing.isNotEmpty) return;
 
     final rawJson = await rootBundle.loadString('assets/data/initial_coins.json');
-    final list = (jsonDecode(rawJson) as List<dynamic>).cast>();
+    
+final list = (jsonDecode(rawJson) as List<dynamic>).cast>();
 
     final catalogueRef = RegExp(r'\s*\(Catalogue p\. \d+/\d+\)');
 
