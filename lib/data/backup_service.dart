@@ -126,7 +126,6 @@ class BackupService {
     final rawCopies = (decoded['copies'] as List<dynamic>? ?? const [])
         .cast>();
 
-
     var insertedCols = 0;
     var insertedItems = 0;
     var insertedCopies = 0;
