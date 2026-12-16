@@ -22,6 +22,11 @@ class RestoreResult {
   });
 }
 
+String? _emptyToNull(Object? v) {
+  final t = v?.toString() ?? '';
+  return t.isEmpty ? null : t;
+}
+
 class BackupService {
   final AppDatabase db;
   BackupService(this.db);
@@ -55,7 +60,7 @@ class BackupService {
                 'assetImagePath': i.assetImagePath,
                 'localImagePath': i.localImagePath,
                 'localImageBackPath': i.localImageBackPath,
-                'islocked': i.islocked,
+                'islocked': i.isLocked,
                 'sortOrder': i.sortOrder,
               })
           .toList(),
@@ -118,13 +123,13 @@ class BackupService {
     final decoded = jsonDecode(content) as Map<String, dynamic>;
 
     final rawCols = (decoded['collections'] as List<dynamic>? ?? const [])
-        .cast>();
+        .cast<Map<String, dynamic>>();
 
     final rawItems = (decoded['items'] as List<dynamic>? ?? const [])
-        .cast>();
+        .cast<Map<String, dynamic>>();
 
     final rawCopies = (decoded['copies'] as List<dynamic>? ?? const [])
-        .cast>();
+        .cast<Map<String, dynamic>>();
 
     var insertedCols = 0;
     var insertedItems = 0;
@@ -168,10 +173,9 @@ class BackupService {
                 estLowCents: Value((it['estLowCents'] as num?)?.toInt() ?? 250),
                 estHighCents: Value((it['estHighCents'] as num?)?.toInt() ?? 450),
                 assetImagePath: Value(it['assetImagePath']?.toString() ?? ''),
-                localImagePath: Value(it['localImagePath']?.toString() ?? ''),
-                localImageBackPath:
-                    Value(it['localImageBackPath']?.toString() ?? ''),
-                islocked: Value(it['islocked'] == true),
+                localImagePath: Value(_emptyToNull(it['localImagePath'])),
+                localImageBackPath: Value(_emptyToNull(it['localImageBackPath'])),
+                isLocked: Value(it['islocked'] == true),
                 sortOrder: Value((it['sortOrder'] as num?)?.toInt() ?? 0),
               ),
             );
