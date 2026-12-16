@@ -48,10 +48,10 @@ jobs:
             sed -i 's/targetSdkVersion .*/targetSdkVersion 35/' android/app/build.gradle
             sed -i 's/targetSdk = .*/targetSdk = 35/' android/app/build.gradle
           fi
-      - name: Corriger les .cast>();
-        run: |
-                    sed -i 's/\.cast>();/.cast>();/g' lib/data/backup_service.dart lib/data/database.dart
-
+      # Affiche les erreurs éventuelles dans le journal (ne bloque pas le build)
+      - name: Analyser le code
+        continue-on-error: true
+        run: flutter analyze
 
       - name: Compiler l'APK (release split-per-abi)
         run: flutter build apk --release --split-per-abi
