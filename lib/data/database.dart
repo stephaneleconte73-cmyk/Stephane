@@ -210,9 +210,8 @@ class AppDatabase extends _$AppDatabase {
     final existing = await (select(collections)..limit(1)).get();
     if (existing.isNotEmpty) return;
 
-    final rawJson = await;
-
-    final rawList = ... et final list = List>.from(rawList);
+    final rawJson = await rootBundle.loadString('assets/data/initial_coins.json');
+    final list = (jsonDecode(rawJson) as List<dynamic>).cast<Map<String, dynamic>>();
     final catalogueRef = RegExp(r'\s*\(Catalogue p\. \d+/\d+\)');
 
     await transaction(() async {
